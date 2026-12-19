@@ -1,0 +1,52 @@
+// Turvaauto. Iga auto saab ringi alustada.
+// Turvaauto pärib selle tegevuse ja oskab lisaks vilkuri sisse lülitada.
+
+public class harjutus11 {
+    static class Car {
+        private final String name;
+
+        Car(String name) {
+            this.name = name;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void startLap() {
+            System.out.println(name + " starts a lap.");
+        }
+
+        public void stop() {
+            System.out.println(name + " stops.");
+        }
+    }
+
+    static class SafetyCar extends Car {
+
+        public SafetyCar(String name) {
+            super(name);
+        }
+
+        public void turnOnBeacon() {
+            System.out.println(getName() + " switches on the warning beacon!");
+        }
+
+        public void reportTrackClear() {
+            System.out.println(getName() + " reports: the track is clear.");
+        }
+    }
+
+    public static void main(String[] args) {
+        Car roadCar = new Car("Blue Coupe");
+        SafetyCar safetyCar = new SafetyCar("Safety Car");
+
+        roadCar.startLap();
+        roadCar.stop();
+
+        safetyCar.startLap();
+        safetyCar.turnOnBeacon();
+        safetyCar.reportTrackClear();
+        safetyCar.stop();
+    }
+}
